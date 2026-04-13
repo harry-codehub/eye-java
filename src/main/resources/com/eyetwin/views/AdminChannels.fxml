@@ -99,36 +99,46 @@
                         <Label text="Channels List"
                                style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 16 18 12 18;" />
 
-                        <GridPane hgap="10"
-                                  style="-fx-background-color: rgba(255,255,255,0.05); -fx-padding: 12 18 12 18;">
-                            <columnConstraints>
-                                <ColumnConstraints percentWidth="6" />
-                                <ColumnConstraints percentWidth="18" />
-                                <ColumnConstraints percentWidth="14" />
-                                <ColumnConstraints percentWidth="12" />
-                                <ColumnConstraints percentWidth="14" />
-                                <ColumnConstraints percentWidth="10" />
-                                <ColumnConstraints percentWidth="14" />
-                                <ColumnConstraints percentWidth="12" />
-                            </columnConstraints>
-
-                            <children>
-                                <Label text="#" GridPane.columnIndex="0" style="-fx-text-fill: white; -fx-font-weight: bold;" />
-                                <Label text="NAME" GridPane.columnIndex="1" style="-fx-text-fill: white; -fx-font-weight: bold;" />
-                                <Label text="GAME" GridPane.columnIndex="2" style="-fx-text-fill: white; -fx-font-weight: bold;" />
-                                <Label text="TYPE" GridPane.columnIndex="3" style="-fx-text-fill: white; -fx-font-weight: bold;" />
-                                <Label text="STATUS" GridPane.columnIndex="4" style="-fx-text-fill: white; -fx-font-weight: bold;" />
-                                <Label text="ACTIVE" GridPane.columnIndex="5" style="-fx-text-fill: white; -fx-font-weight: bold;" />
-                                <Label text="CREATED BY" GridPane.columnIndex="6" style="-fx-text-fill: white; -fx-font-weight: bold;" />
-                                <Label text="ACTIONS" GridPane.columnIndex="7" style="-fx-text-fill: white; -fx-font-weight: bold;" />
-                            </children>
-                        </GridPane>
-
-                        <ScrollPane fitToWidth="true"
+                        <ScrollPane fx:id="tableScrollPane"
+                                    fitToWidth="false"
+                                    fitToHeight="true"
+                                    hbarPolicy="AS_NEEDED"
+                                    vbarPolicy="AS_NEEDED"
+                                    pannable="true"
                                     VBox.vgrow="ALWAYS"
                                     style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
                             <content>
-                                <VBox fx:id="rowsContainer" spacing="8" style="-fx-padding: 12;" />
+                                <VBox spacing="8" style="-fx-padding: 0 0 12 0;">
+
+                                    <GridPane fx:id="headerRow"
+                                              hgap="10"
+                                              style="-fx-background-color: rgba(255,255,255,0.05); -fx-padding: 12 18 12 18;">
+                                        <columnConstraints>
+                                            <ColumnConstraints prefWidth="70" />
+                                            <ColumnConstraints prefWidth="220" />
+                                            <ColumnConstraints prefWidth="160" />
+                                            <ColumnConstraints prefWidth="130" />
+                                            <ColumnConstraints prefWidth="150" />
+                                            <ColumnConstraints prefWidth="110" />
+                                            <ColumnConstraints prefWidth="220" />
+                                            <ColumnConstraints prefWidth="260" />
+                                        </columnConstraints>
+
+                                        <children>
+                                            <Label text="#" GridPane.columnIndex="0" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                                            <Label text="NAME" GridPane.columnIndex="1" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                                            <Label text="GAME" GridPane.columnIndex="2" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                                            <Label text="TYPE" GridPane.columnIndex="3" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                                            <Label text="STATUS" GridPane.columnIndex="4" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                                            <Label text="ACTIVE" GridPane.columnIndex="5" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                                            <Label text="CREATED BY" GridPane.columnIndex="6" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                                            <Label text="ACTIONS" GridPane.columnIndex="7" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                                        </children>
+                                    </GridPane>
+
+                                    <VBox fx:id="rowsContainer" spacing="8" style="-fx-padding: 12 12 0 12;" />
+
+                                </VBox>
                             </content>
                         </ScrollPane>
                     </children>
